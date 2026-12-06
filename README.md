@@ -6,7 +6,7 @@ Retrouve ton client de jeu Windows depuis un accueil aux couleurs de Sulvania. C
 
 ## Télécharger pour Windows x64
 
-[Installer avec Setup.exe](https://github.com/Sulvania-Group/launcher/releases/latest/download/Setup.exe) · [Télécharger l’édition portable](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Launcher.exe) · [Parcourir les versions](https://github.com/Sulvania-Group/launcher/releases)
+[Installer avec Sulvania-Setup.exe](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Setup.exe) · [Télécharger l’édition portable](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Launcher.exe) · [Parcourir les versions](https://github.com/Sulvania-Group/launcher/releases)
 
 ## Première édition Windows x64
 
@@ -14,7 +14,7 @@ Sulvania Launcher 0.0.1 propose un profil local, le démarrage d’un client Win
 
 | Fichier | Usage |
 | --- | --- |
-| `Setup.exe` | Installe le launcher pour ton compte Windows. |
+| `Sulvania-Setup.exe` | Installe le launcher pour ton compte Windows. |
 | `Sulvania-Launcher.exe` | Ouvre le launcher sans installation. |
 | `SHA256SUMS.txt` | Contient les empreintes SHA-256 des deux exécutables. |
 
@@ -22,7 +22,7 @@ Après ouverture, clique sur **Profil local**, puis **Choisir un .exe**. Sélect
 
 ## Vérifier le téléchargement
 
-Depuis PowerShell, dans le dossier de téléchargement, exécute `Get-FileHash .\Setup.exe -Algorithm SHA256` ou la même commande pour `Sulvania-Launcher.exe`. Compare le résultat au fichier `SHA256SUMS.txt` de **la même version**. En cas de différence, n’ouvre pas le fichier. Télécharge les exécutables depuis les publications de cette organisation.
+Depuis PowerShell, dans le dossier de téléchargement, exécute `Get-FileHash .\Sulvania-Setup.exe -Algorithm SHA256` ou la même commande pour `Sulvania-Launcher.exe`. Compare le résultat au fichier `SHA256SUMS.txt` de **la même version**. En cas de différence, n’ouvre pas le fichier. Télécharge les exécutables depuis les publications de cette organisation.
 
 ## Utilisation et dépannage
 
