@@ -1,38 +1,33 @@
 # Sulvania Launcher
 
-Retrouve ton client de jeu Windows depuis un accueil aux couleurs de Sulvania. Choisis son exécutable une fois, puis clique sur **Jouer** à chaque session.
+L’espace joueur de Sulvania pour Windows x64. La version 0.0.3 permet de tester les comptes locaux et les mises à jour du launcher en attendant le client Minecraft officiel.
 
-![Accueil de Sulvania Launcher 0.0.2](media/accueil.png)
+[Installer Sulvania Launcher](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Setup.exe) · [Télécharger le portable](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Launcher.exe) · [Toutes les versions](https://github.com/Sulvania-Group/launcher/releases)
 
-## Télécharger pour Windows x64
+![Accueil](media/accueil.png)
 
-[Installer avec Sulvania-Setup.exe](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Setup.exe) · [Télécharger l’édition portable](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Launcher.exe) · [Parcourir les versions](https://github.com/Sulvania-Group/launcher/releases)
+## Ton espace joueur
 
-## Utiliser Sulvania Launcher 0.0.2
+**Connexion** ouvre la fenêtre d’identification et de création d’un compte de test propre à ce PC. Choisis un pseudo et un mot de passe réservé au test. Le menu connecté affiche le visage du skin, le pseudo et les actions **Profil**, **Paramètres** et **Déconnexion**. Importe un skin PNG de 64 × 64 ou 64 × 32 pixels dans les paramètres pour personnaliser le visage.
 
-Sulvania Launcher 0.0.2 propose un profil local, le démarrage d’un client Windows choisi sur ton PC, un guide et les notes de version. Le client de jeu doit déjà être installé et disposer d’un fichier `.exe` lançable directement. Le jeu et l’authentification restent à la charge de ce client.
+Le bouton **Jouer** demande la connexion. Une fois connecté, il indique que le client Minecraft de Sulvania est en préparation. La 0.0.3 ne lance aucun jeu et ignore le chemin enregistré dans les versions précédentes. Les comptes locaux sont indépendants d’Azuriom, sans synchronisation ni récupération de mot de passe. La session se termine quand le launcher se ferme.
 
-| Fichier | Usage |
-| --- | --- |
-| `Sulvania-Setup.exe` | Installe le launcher pour ton compte Windows. |
-| `Sulvania-Launcher.exe` | Ouvre le launcher sans installation. |
-| `SHA256SUMS.txt` | Contient les empreintes SHA-256 des deux exécutables. |
+## Mise à jour du launcher pour Windows x64
 
-Après ouverture, clique sur **Profil local**, puis **Choisir un .exe**. Sélectionne un client de confiance, ferme la fiche et clique sur **Jouer**. Les deux éditions partagent le réglage dans `%APPDATA%\Sulvania Desktop`. Cette version utilise des mises à jour manuelles. Les exécutables sont distribués sans signature Authenticode. Windows peut afficher un avertissement d’éditeur inconnu.
+Depuis 0.0.1 ou 0.0.2, ferme le launcher et exécute **Sulvania-Setup.exe** ou remplace ton portable par **Sulvania-Launcher.exe**. Ce passage à la 0.0.3 est manuel.
 
-[Nouveautés et mise à jour depuis la 0.0.1](versions/0.0.2.md) · [Première édition](versions/0.0.1.md)
+À partir de 0.0.3, le launcher vérifie au démarrage la dernière version stable publiée ici. Si elle est plus récente et possède un manifeste signé valide, une petite fenêtre prend le relais, télécharge la bonne édition, contrôle le fichier, applique la mise à jour et redémarre le launcher. Le dossier du portable doit être accessible en écriture. L’assistant utilise .NET Framework 4.8 sur Windows. La vérification peut prendre quelques secondes. Hors ligne, le launcher reste accessible. Le résultat figure dans **Nouveautés**.
 
-## Vérifier le téléchargement
+`update.txt` sert à la vérification automatique (signature RSA et empreintes SHA-256). `SHA256SUMS.txt` permet le contrôle manuel. Les exécutables restent sans signature Authenticode et Windows peut avertir que l’éditeur est inconnu.
 
-Depuis PowerShell, dans le dossier de téléchargement, exécute `Get-FileHash .\Sulvania-Setup.exe -Algorithm SHA256` ou la même commande pour `Sulvania-Launcher.exe`. Compare le résultat au fichier `SHA256SUMS.txt` de **la même version**. En cas de différence, n’ouvre pas le fichier. Télécharge les exécutables depuis les publications de cette organisation.
+[Voir la fenêtre de connexion](media/connexion.png) · [Voir le menu connecté](media/compte.png)
 
-## Utilisation et dépannage
+## Données et dépannage
 
-- Si le client a été déplacé, sélectionne son nouvel emplacement dans **Profil local**. **Oublier** retire le chemin enregistré sans toucher au jeu.
-- Si le jeu ne démarre pas, essaie d’ouvrir directement son fichier dans l’Explorateur Windows. La 0.0.2 démarre l’application sans arguments et ne prend pas en charge les fichiers JAR.
-- Pour mettre à jour, ferme le launcher et utilise le nouveau setup ou remplace l’exécutable portable. Pour désinstaller, passe par les applications Windows ou supprime le fichier portable. Le profil est conservé. Pour le retirer entièrement, ferme l’application et supprime son dossier `%APPDATA%\Sulvania Desktop`.
-- [Signaler un problème](https://github.com/Sulvania-Group/launcher/issues) en précisant la version et l’édition utilisées. Masque tes chemins personnels sur les captures.
+Les comptes de test sont stockés dans `%APPDATA%\Sulvania Desktop\test-accounts` avec un dérivé salé du mot de passe et le visage du skin. Utilise un mot de passe unique. Ne saisis jamais tes identifiants Azuriom ou Microsoft ici. Les éditions installée et portable partagent ce dossier. Après fermeture, supprimer ce dossier efface tous les comptes de test de ce profil Windows. La désinstallation conserve les données.
 
-Ce dépôt contient la documentation et les distributions publiques. Les archives « Source code » créées par GitHub correspondent à cette documentation. Le développement se fait dans un dépôt privé.
+Si un téléchargement échoue, rouvre le launcher depuis l’assistant ou installe la dernière édition manuellement. Si le setup a été interrompu, utilise le setup officiel pour réparer l’installation. Pour contrôler le fichier, compare le résultat de `Get-FileHash .\Sulvania-Setup.exe -Algorithm SHA256` avec `SHA256SUMS.txt` de la même release. En cas de différence, supprime le téléchargement. Les dossiers temporaires `update-*` du profil peuvent être supprimés lorsque le launcher et l’assistant sont fermés.
 
-L’application installée apparaît sous le nom **Sulvania Launcher Desktop** dans Windows et ses raccourcis. La fenêtre porte le titre **Sulvania Launcher**.
+[Notes 0.0.3](versions/0.0.3.md) · [0.0.2](versions/0.0.2.md) · [0.0.1](versions/0.0.1.md) · [Signaler un problème](https://github.com/Sulvania-Group/launcher/issues)
+
+Le dépôt public contient le guide et les publications. Le code est maintenu dans le dépôt privé de l’organisation.
