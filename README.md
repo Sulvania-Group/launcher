@@ -1,38 +1,32 @@
 # Sulvania Launcher
 
-L’espace joueur de Sulvania pour Windows x64. La version 0.0.3 permet de tester les comptes locaux et les mises à jour du launcher en attendant le client Minecraft officiel.
+L’espace joueur de Sulvania pour Windows x64. La 0.0.4 relie le launcher aux comptes Azuriom du site officiel.
 
-[Installer Sulvania Launcher](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Setup.exe) · [Télécharger le portable](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Launcher.exe) · [Toutes les versions](https://github.com/Sulvania-Group/launcher/releases)
+[Installer Sulvania Launcher](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Setup.exe) · [Édition portable](https://github.com/Sulvania-Group/launcher/releases/latest/download/Sulvania-Launcher.exe) · [Toutes les versions](https://github.com/Sulvania-Group/launcher/releases)
 
 ![Accueil](media/accueil.png)
 
-## Révision 2 de la version 0.0.3
+## Ton compte Sulvania dans le launcher
 
-Cette révision corrige la connexion HTTPS de l’assistant Windows à GitHub. La fenêtre du launcher affiche toujours 0.0.3. Si tu utilisais la 0.0.1, la 0.0.2 ou la première compilation 0.0.3, installe cette révision manuellement pour recevoir les prochaines versions automatiques. Ferme l’application et lance le nouveau setup ou remplace ton portable. Les comptes de test de la 0.0.3 sont conservés.
+Ouvre **Connexion** et utilise le pseudo ou l’adresse e-mail et le mot de passe de ton [compte Sulvania](https://185.248.33.240:8091/). Si ton compte utilise la double authentification, le launcher te demande le code à l’étape suivante. [Créer un compte](https://185.248.33.240:8091/user/register) et [Mot de passe oublié](https://185.248.33.240:8091/user/password/reset) ouvrent les pages du site dans ton navigateur. Termine la démarche sur le site puis reviens dans le launcher.
 
+Le menu affiche le pseudo renvoyé par le site. **Profil** indique ton rôle et **Paramètres** permet de choisir le visage d’un skin PNG sur ce PC. **Déconnexion** ferme la session locale et demande sa révocation à Azuriom. La session reste en mémoire pendant l’utilisation du launcher. Les anciens comptes de test et leurs mots de passe restent sur le PC, sans migration ni envoi au site. Aucun compte de test ne donne accès à la 0.0.4.
 
-## Ton espace joueur
+Le bouton **Jouer** demande la connexion ou revérifie la session auprès du site. Le client Minecraft officiel reste en préparation. Aucun exécutable de jeu externe ne peut être lancé.
 
-**Connexion** ouvre la fenêtre d’identification et de création d’un compte de test propre à ce PC. Choisis un pseudo et un mot de passe réservé au test. Le menu connecté affiche le visage du skin, le pseudo et les actions **Profil**, **Paramètres** et **Déconnexion**. Importe un skin PNG de 64 × 64 ou 64 × 32 pixels dans les paramètres pour personnaliser le visage.
+## Mettre à jour sur Windows x64
 
-Le bouton **Jouer** demande la connexion. Une fois connecté, il indique que le client Minecraft de Sulvania est en préparation. La 0.0.3 ne lance aucun jeu et ignore le chemin enregistré dans les versions précédentes. Les comptes locaux sont indépendants d’Azuriom, sans synchronisation ni récupération de mot de passe. La session se termine quand le launcher se ferme.
+Depuis **0.0.3 révision 2**, ferme et rouvre le launcher pour déclencher la mise à jour automatique. Depuis les versions précédentes, utilise le nouveau setup ou remplace le portable manuellement. En cas d’échec réseau, réessaie ou télécharge la mise à jour depuis cette release.
 
-## Mise à jour du launcher pour Windows x64
+Les deux exécutables sont accompagnés du manifeste signé `update.txt` et des empreintes `SHA256SUMS.txt`. Les fichiers Windows restent sans signature Authenticode et peuvent afficher un avertissement d’éditeur inconnu.
 
-Depuis 0.0.1 ou 0.0.2, ferme le launcher et exécute **Sulvania-Setup.exe** ou remplace ton portable par **Sulvania-Launcher.exe**. Ce passage à la 0.0.3 est manuel.
+[Connexion](media/connexion.png) · [Double authentification](media/double-authentification.png) · [Menu connecté](media/compte.png). Les captures de démonstration utilisent un profil fictif.
 
-À partir de 0.0.3, le launcher vérifie au démarrage la dernière version stable publiée ici. Si elle est plus récente et possède un manifeste signé valide, une petite fenêtre prend le relais, télécharge la bonne édition, contrôle le fichier, applique la mise à jour et redémarre le launcher. Le dossier du portable doit être accessible en écriture. L’assistant utilise .NET Framework 4.8 sur Windows. La vérification peut prendre quelques secondes. Hors ligne, le launcher reste accessible. Le résultat figure dans **Nouveautés**.
+## Confidentialité et dépannage
 
-`update.txt` sert à la vérification automatique (signature RSA et empreintes SHA-256). `SHA256SUMS.txt` permet le contrôle manuel. Les exécutables restent sans signature Authenticode et Windows peut avertir que l’éditeur est inconnu.
+- Saisis tes identifiants uniquement dans la version officielle ou sur le site Sulvania. L’application transmet la connexion en HTTPS à `https://185.248.33.240:8091`. Elle ne sauvegarde aucun mot de passe ni jeton sur disque. Fermer le launcher termine la session locale. La révocation distante à la fermeture dépend du réseau. Pour vérifier le résultat, utilise **Déconnexion**.
+- Le profil affiche le pseudo et le rôle Azuriom. Le visage personnalisé est conservé dans `%APPDATA%\Sulvania Desktop\azuriom-faces` par identifiant de compte. Le skin du site n’est pas synchronisé. Les données des anciens tests restent dans `test-accounts` et peuvent être supprimées après fermeture du launcher si tu souhaites les effacer.
+- En cas d’erreur HTTPS, vérifie que [le site](https://185.248.33.240:8091/) est accessible sans avertissement. Pour un code expiré, attends le prochain code. Pour un problème de compte, essaie la [connexion sur le site](https://185.248.33.240:8091/user/login). Ne communique jamais de mot de passe, de code ou de jeton dans un ticket.
+- L’assistant de mise à jour utilise .NET Framework 4.8. Le portable doit être placé dans un dossier accessible en écriture. Pour un contrôle manuel, compare le résultat de `Get-FileHash .\Sulvania-Setup.exe -Algorithm SHA256` au fichier `SHA256SUMS.txt` de la même release.
 
-[Voir la fenêtre de connexion](media/connexion.png) · [Voir le menu connecté](media/compte.png)
-
-## Données et dépannage
-
-Les comptes de test sont stockés dans `%APPDATA%\Sulvania Desktop\test-accounts` avec un dérivé salé du mot de passe et le visage du skin. Utilise un mot de passe unique. Ne saisis jamais tes identifiants Azuriom ou Microsoft ici. Les éditions installée et portable partagent ce dossier. Après fermeture, supprimer ce dossier efface tous les comptes de test de ce profil Windows. La désinstallation conserve les données.
-
-Si un téléchargement échoue, rouvre le launcher depuis l’assistant ou installe la dernière édition manuellement. Si le setup a été interrompu, utilise le setup officiel pour réparer l’installation. Pour contrôler le fichier, compare le résultat de `Get-FileHash .\Sulvania-Setup.exe -Algorithm SHA256` avec `SHA256SUMS.txt` de la même release. En cas de différence, supprime le téléchargement. Les dossiers temporaires `update-*` du profil peuvent être supprimés lorsque le launcher et l’assistant sont fermés.
-
-[Notes 0.0.3](versions/0.0.3.md) · [0.0.2](versions/0.0.2.md) · [0.0.1](versions/0.0.1.md) · [Signaler un problème](https://github.com/Sulvania-Group/launcher/issues)
-
-Le dépôt public contient le guide et les publications. Le code est maintenu dans le dépôt privé de l’organisation.
+[Notes 0.0.4](versions/0.0.4.md) · [0.0.3 révision 2](versions/0.0.3-r2.md) · [Historique](https://github.com/Sulvania-Group/launcher/releases) · [Signaler un problème](https://github.com/Sulvania-Group/launcher/issues)
