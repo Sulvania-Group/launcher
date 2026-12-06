@@ -6,6 +6,11 @@ L’espace joueur de Sulvania pour Windows x64. La version 0.0.3 permet de teste
 
 ![Accueil](media/accueil.png)
 
+## Révision 2 de la version 0.0.3
+
+Cette révision corrige la connexion HTTPS de l’assistant Windows à GitHub. La fenêtre du launcher affiche toujours 0.0.3. Si tu utilisais la 0.0.1, la 0.0.2 ou la première compilation 0.0.3, installe cette révision manuellement pour recevoir les prochaines versions automatiques. Ferme l’application et lance le nouveau setup ou remplace ton portable. Les comptes de test de la 0.0.3 sont conservés.
+
+
 ## Ton espace joueur
 
 **Connexion** ouvre la fenêtre d’identification et de création d’un compte de test propre à ce PC. Choisis un pseudo et un mot de passe réservé au test. Le menu connecté affiche le visage du skin, le pseudo et les actions **Profil**, **Paramètres** et **Déconnexion**. Importe un skin PNG de 64 × 64 ou 64 × 32 pixels dans les paramètres pour personnaliser le visage.
